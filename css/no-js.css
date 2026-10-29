@@ -1,0 +1,4 @@
+.service-detail:not(:first-child) {
+  display: block !important;
+  border-top: 1px solid #ded9cf;
+}
