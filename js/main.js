@@ -123,7 +123,9 @@
   const year = document.querySelector('#current-year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  const form = document.querySelector('#inquiry-form');
+  // Shared by the static preview and the WordPress theme. Only a form marked data-preview-only (the static
+  // GitHub preview) is intercepted here; the WordPress form posts normally to its server-side handler.
+  const form = document.querySelector('#inquiry-form[data-preview-only]');
   const result = document.querySelector('#form-result');
   const message = document.querySelector('#message');
   const count = document.querySelector('#message-count');
@@ -198,6 +200,6 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
     if (form.elements.website.value) return;
-    if (result) result.textContent = "Your note is ready to review, but it has not been sent or saved. Please don't use real personal information in this local preview.";
+    if (result) result.textContent = "Online inquiries aren't available yet. Please try again later.";
   });
 })();

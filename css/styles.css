@@ -190,6 +190,8 @@ button, input, select, textarea { font: inherit; }
 .privacy-note a { text-decoration: underline; text-underline-offset: 3px; }
 .submit-button { cursor: pointer; }
 .form-result { margin: 12px 0 0; color: #604b35; font-size: 12px; }
+.form-result-success { color: #355d45; }
+.form-result-error { color: #9b332c; }
 .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 
 .site-footer { padding: 45px var(--gutter) 20px; background: var(--ink); color: #f4f2ed; }

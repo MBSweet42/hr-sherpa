@@ -261,3 +261,78 @@ html:not(.js-services) .service-detail:not(:first-child) { display: none; }
   .hero { padding: 56px 24px 70px; }
   .hero h1 { font-size: clamp(44px, 11.4vw, 58px); }
 }
+
+/* ---------- 2026-11 revisions: biography emphasis, recognition, media features (shared with the WordPress theme) ---------- */
+.about-copy > p:not(.eyebrow) strong { color: var(--ink); font-weight: 700; }
+.about-copy .proof-line { margin-bottom: 24px; }
+.about-recognition { display: flex; align-items: center; gap: 18px; margin: 0; }
+.recognition-badge { flex: none; width: 92px; height: auto; }
+.about-recognition p { margin: 0; color: var(--ink); font: italic 18px/1.4 var(--serif); }
+.recognition-label { display: block; margin-bottom: 3px; color: var(--gold-dark); font: normal 600 12px/1.5 var(--sans); letter-spacing: .035em; }
+.about-linkedin { margin-top: 22px; }
+
+.media-section { padding: 0 var(--gutter) 104px; background: var(--ivory); }
+.media-inner { max-width: var(--page-width); margin: 0 auto; padding-top: 46px; border-top: 1px solid var(--line); }
+.media-heading h3 { margin: 8px 0 0; font: 400 clamp(30px, 3vw, 38px)/1.15 var(--serif); letter-spacing: -.02em; }
+.media-heading h3 em { color: var(--gold-dark); }
+.media-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.media-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: start; padding: 24px; border: 1px solid #d6cfc2; background: var(--paper); transition: border-color .2s ease; }
+.media-card:hover { border-color: var(--gold); }
+.media-thumb { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 22px #292d3314; }
+.media-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s ease; }
+.media-card:hover .media-thumb img { transform: scale(1.03); }
+.media-body h4 { margin: 0 0 6px; font: 400 26px/1.15 var(--serif); letter-spacing: -.01em; }
+.media-subtitle { margin: 0 0 12px; color: var(--gold-dark); font: italic 17px/1.4 var(--serif); }
+.media-description { margin: 0 0 16px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+
+@media (max-width: 1100px) {
+  .media-grid { grid-template-columns: 1fr; gap: 18px; }
+  .media-card { grid-template-columns: 140px minmax(0, 1fr); }
+}
+@media (max-width: 920px) {
+  .media-section { padding-bottom: 82px; }
+}
+@media (max-width: 700px) {
+  .about-recognition { gap: 15px; }
+  .recognition-badge { width: 80px; }
+  .about-recognition p { font-size: 17px; }
+  .recognition-label { font-size: 14px; }
+  .media-inner { padding-top: 38px; }
+  .media-card { grid-template-columns: 104px minmax(0, 1fr); gap: 18px; padding: 18px; }
+  .media-body h4 { font-size: 23px; }
+  .media-subtitle { font-size: 16px; }
+}
+@media (max-width: 520px) {
+  /* Thumbnail beside the title; description and link use the full card width. */
+  .media-card { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: 0; }
+  .media-body { display: contents; }
+  .media-thumb { grid-column: 1; grid-row: 1 / span 3; }
+  .media-body h4 { grid-column: 2; grid-row: 1; }
+  .media-subtitle { grid-column: 2; grid-row: 2; margin-bottom: 0; }
+  .media-description { grid-column: 1 / -1; margin-top: 16px; }
+  .media-link { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 380px) {
+  .media-card { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; padding: 16px; }
+  .media-body h4 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-thumb img, .media-card { transition: none; }
+  .media-card:hover .media-thumb img { transform: none; }
+}
+
+/* ---------- Social links (Meet Melissa LinkedIn link, footer icons; shared with the WordPress theme) ---------- */
+.social-icon { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.about-linkedin { gap: 10px; }
+.about-linkedin .social-icon { color: var(--gold-dark); }
+.footer-social { display: flex; align-items: center; gap: 10px; }
+.social-link { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid #6b6e70; border-radius: 50%; color: #e5e2dc; transition: color .2s ease, background .2s ease, border-color .2s ease; }
+.social-link:hover, .social-link:focus-visible { border-color: #c2ad90; background: #c2ad90; color: var(--ink); }
+.social-link:focus-visible { outline-color: #c2ad90; }
+@media (max-width: 700px) {
+  .footer-social { gap: 12px; }
+  .social-link { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-link { transition: none; }
+}
